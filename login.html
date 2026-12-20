@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godagari DMS HUB | Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#060b19;
+ --navy:#0b1430;
+ --panel:rgba(14,24,48,.72);
+ --line:rgba(120,150,210,.22);
+ --text:#eef3ff;
+ --muted:#93a4c6;
+ --blue:#3b82f6;
+ --blue-deep:#1d4ed8;
+ --cyan:#38d6e8;
+ --gold:#e8c987;
+ --error:#ff8a8a;
+ --ok:#4ade80;
+}
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+ margin:0;min-height:100vh;
+ font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ color:var(--text);background:var(--ink);
+ overflow-x:hidden;
+}
+
+/* ---------- Background ---------- */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;
+ background:
+  radial-gradient(1200px 700px at 15% -10%,#1b3a78 0%,transparent 60%),
+  radial-gradient(900px 600px at 100% 110%,#0f4a6b 0%,transparent 55%),
+  var(--ink);
+}
+.bg::before{ /* fine grid */
+ content:"";position:absolute;inset:0;
+ background-image:
+  linear-gradient(rgba(130,160,220,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(130,160,220,.07) 1px,transparent 1px);
+ background-size:56px 56px;
+ mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.o1{width:380px;height:380px;background:#2563eb;top:-90px;left:-80px;animation:drift1 18s ease-in-out infinite}
+.o2{width:320px;height:320px;background:#0891b2;bottom:-100px;right:-60px;animation:drift2 22s ease-in-out infinite}
+.o3{width:220px;height:220px;background:#7c5cff;top:45%;left:55%;opacity:.28;animation:drift3 26s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate(120px,90px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-140px,-70px) scale(1.1)}}
+@keyframes drift3{50%{transform:translate(-90px,60px) scale(.85)}}
+
+/* ---------- Layout ---------- */
+.shell{
+ position:relative;z-index:1;min-height:100vh;
+ display:grid;grid-template-columns:1fr;
+ align-items:center;justify-items:center;padding:24px;
+}
+.brand{display:none}
+
+@media (min-width:960px){
+ .shell{grid-template-columns:1.1fr .9fr;gap:40px;padding:48px 6vw;justify-items:stretch}
+ .brand{display:flex;flex-direction:column;justify-content:center;max-width:560px}
+ .login-wrap{justify-self:center;width:100%;max-width:420px}
+}
+
+/* ---------- Brand side ---------- */
+.mark{display:flex;align-items:center;gap:14px;margin-bottom:38px}
+.mark .logo{margin:0;width:48px;height:48px;font-size:23px;border-radius:14px}
+.mark b{font-size:17px;font-weight:700;letter-spacing:.2px}
+.mark span{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.brand h2{
+ margin:0 0 16px;font-size:clamp(32px,3.6vw,46px);line-height:1.12;
+ font-weight:800;letter-spacing:-.8px;
+ background:linear-gradient(180deg,#fff 30%,#a9bde6);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand p{margin:0 0 34px;color:var(--muted);font-size:15px;line-height:1.7;max-width:440px}
+
+.chart{
+ position:relative;border:1px solid var(--line);border-radius:20px;
+ padding:20px 20px 14px;max-width:470px;
+ background:linear-gradient(160deg,rgba(24,40,78,.6),rgba(10,18,38,.5));
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ box-shadow:0 30px 70px -30px #000a;
+ animation:float 7s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-10px)}}
+.chart-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:var(--muted);font-weight:500}
+.live{display:flex;align-items:center;gap:7px;color:var(--ok);font-size:12px;font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.line{fill:none;stroke:url(#lg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+ stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.6s .5s cubic-bezier(.6,.1,.2,1) forwards}
+.area{fill:url(#ag);opacity:0;animation:fadein 1.4s 1.8s forwards}
+.bar{fill:rgba(96,140,230,.3);transform-origin:bottom;transform-box:fill-box;transform:scaleY(0);animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@keyframes grow{to{transform:scaleY(1)}}
+
+.points{display:grid;gap:14px;margin-top:30px}
+.pt{display:flex;align-items:center;gap:14px;font-size:14px;color:#c9d6f0;font-weight:500}
+.pt svg{flex:none;width:34px;height:34px;padding:8px;border-radius:10px;
+ background:rgba(59,130,246,.14);border:1px solid rgba(96,150,255,.28);stroke:#7fb0ff}
+
+/* ---------- Login card ---------- */
+.login-wrap{width:100%;max-width:410px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+
+.login{
+ position:relative;padding:38px 32px 30px;border-radius:24px;
+ background:var(--panel);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ box-shadow:0 40px 90px -30px #000c,inset 0 1px 0 rgba(255,255,255,.07);
+ isolation:isolate;
+}
+.login::before{ /* animated border */
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;z-index:-1;
+ background:conic-gradient(from var(--angle),transparent 0 62%,rgba(56,214,232,.9) 78%,rgba(59,130,246,.95) 88%,transparent 100%),
+            linear-gradient(var(--line),var(--line));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ animation:spin 6s linear infinite;
+}
+@keyframes spin{to{--angle:360deg}}
+.login.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+.logo{
+ width:56px;height:56px;border-radius:17px;margin-bottom:24px;
+ display:grid;place-items:center;font-size:27px;font-weight:800;color:#fff;
+ background:linear-gradient(135deg,#4d98ff,#1749b8);
+ box-shadow:0 12px 30px -8px rgba(59,130,246,.7),inset 0 1px 0 rgba(255,255,255,.35);
+ position:relative;overflow:hidden;
+}
+.logo::after{
+ content:"";position:absolute;top:-50%;left:-80%;width:50%;height:200%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+ transform:rotate(20deg);animation:sheen 4.5s 1s infinite;
+}
+@keyframes sheen{0%{left:-80%}35%,100%{left:160%}}
+
+h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.5px}
+.subtitle{color:var(--muted);font-size:13.5px;margin:8px 0 26px;line-height:1.5}
+
+.field{position:relative;margin-top:16px}
+label{display:block;font-size:12.5px;margin:0 0 8px;color:#c4d1ea;font-weight:600}
+.control{position:relative}
+.control > svg{
+ position:absolute;left:14px;top:50%;transform:translateY(-50%);
+ width:18px;height:18px;stroke:#6f84ab;fill:none;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s;pointer-events:none;
+}
+input{
+ width:100%;padding:14px 46px 14px 44px;border-radius:12px;
+ border:1px solid #2f4468;background:rgba(6,12,28,.75);
+ color:#fff;font:500 14.5px inherit;font-family:inherit;outline:none;
+ transition:border-color .25s,box-shadow .25s,background .25s;
+}
+input::placeholder{color:#5d7096}
+input:hover{border-color:#41598a}
+input:focus{
+ border-color:var(--blue);background:rgba(8,16,36,.95);
+ box-shadow:0 0 0 4px rgba(59,130,246,.18),0 8px 24px -12px rgba(59,130,246,.6);
+}
+.control:focus-within > svg{stroke:var(--cyan)}
+input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 40px #0a1530 inset;transition:background-color 9999s}
+
+.eye{
+ position:absolute;right:6px;top:50%;transform:translateY(-50%);
+ width:36px;height:36px;border:0;margin:0;padding:0;border-radius:9px;
+ background:transparent;cursor:pointer;display:grid;place-items:center;color:#6f84ab;
+ transition:background .2s,color .2s;
+}
+.eye:hover{background:rgba(120,150,210,.14);color:#fff}
+.eye:focus-visible{outline:2px solid var(--blue)}
+.eye svg{position:static;transform:none;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye .off{display:none}
+.eye.on .off{display:block}
+.eye.on .shown{display:none}
+
+.caps{font-size:11.5px;color:var(--gold);margin-top:8px;display:none}
+.caps.show{display:block}
+
+button.submit{
+ position:relative;overflow:hidden;
+ width:100%;padding:15px;margin-top:26px;border:0;border-radius:12px;
+ color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer;
+ background:linear-gradient(135deg,#3f8cff,#1d56d6);
+ box-shadow:0 14px 30px -10px rgba(45,115,240,.8),inset 0 1px 0 rgba(255,255,255,.3);
+ transition:transform .2s,box-shadow .25s,filter .25s;
+ display:flex;align-items:center;justify-content:center;gap:10px;
+}
+button.submit::after{
+ content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+ transform:skewX(-20deg);transition:left .7s;
+}
+button.submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 20px 38px -10px rgba(45,115,240,.95),inset 0 1px 0 rgba(255,255,255,.3)}
+button.submit:hover::after{left:130%}
+button.submit:active:not(:disabled){transform:translateY(0) scale(.99)}
+button.submit:focus-visible{outline:3px solid rgba(110,170,255,.6);outline-offset:3px}
+button.submit:disabled{cursor:progress;filter:saturate(.8)}
+button.submit.success{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 14px 30px -10px rgba(34,197,94,.7)}
+.spinner{
+ width:17px;height:17px;border-radius:50%;display:none;
+ border:2.4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rot .7s linear infinite;
+}
+button.submit.loading .spinner{display:block}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+#message{
+ font-size:12.5px;color:var(--error);margin-top:14px;min-height:20px;line-height:1.5;
+ display:flex;align-items:flex-start;gap:8px;
+}
+#message:not(:empty)::before{
+ content:"!";flex:none;width:17px;height:17px;border-radius:50%;margin-top:1px;
+ background:rgba(255,138,138,.16);border:1px solid rgba(255,138,138,.5);
+ font-size:11px;font-weight:800;display:grid;place-items:center;
+}
+#message:not(:empty){animation:fadein .3s forwards}
+
+.footer{font-size:11.5px;color:#6c7fa3;text-align:center;margin-top:20px;padding-top:18px;border-top:1px solid rgba(120,150,210,.14)}
+.secure{display:flex;justify-content:center;align-items:center;gap:7px;font-size:11.5px;color:#7b8fb5;margin-top:18px}
+.secure svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:420px){
+ .login{padding:32px 22px 26px}
+ h1{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .line{stroke-dashoffset:0}.area{opacity:1}.bar{transform:none}
+}
+</style>
+<style>
+/* ===== Electro system theme ===== */
+:root{--cyan:#00e5ff;--blue:#2f7bff}
+.circuit{position:absolute;inset:0;width:100%;height:100%}
+.circuit .s{fill:none;stroke:rgba(0,229,255,.14);stroke-width:1.5}
+.circuit .f{fill:none;stroke:#00e5ff;stroke-width:2.2;stroke-linecap:round;
+ stroke-dasharray:36 560;stroke-dashoffset:600;opacity:.9;
+ filter:drop-shadow(0 0 6px #00e5ff);animation:current 6s linear infinite}
+.circuit .f2{stroke:#4d8dff;filter:drop-shadow(0 0 6px #4d8dff);animation-duration:9s;animation-delay:-3s}
+.circuit circle{fill:#00e5ff;opacity:.55;animation:node 3s ease-in-out infinite}
+@keyframes current{to{stroke-dashoffset:0}}
+@keyframes node{50%{opacity:.12}}
+
+.login::after{ /* HUD corner brackets */
+ content:"";position:absolute;inset:-7px;border-radius:30px;pointer-events:none;
+ background:
+  linear-gradient(var(--cyan),var(--cyan)) 0 0/20px 2px,
+  linear-gradient(var(--cyan),var(--cyan)) 0 0/2px 20px,
+  linear-gradient(var(--cyan),var(--cyan)) 100% 0/20px 2px,
+  linear-gradient(var(--cyan),var(--cyan)) 100% 0/2px 20px,
+  linear-gradient(var(--cyan),var(--cyan)) 0 100%/20px 2px,
+  linear-gradient(var(--cyan),var(--cyan)) 0 100%/2px 20px,
+  linear-gradient(var(--cyan),var(--cyan)) 100% 100%/20px 2px,
+  linear-gradient(var(--cyan),var(--cyan)) 100% 100%/2px 20px;
+ background-repeat:no-repeat;filter:drop-shadow(0 0 5px var(--cyan));
+ animation:brackets 3.2s ease-in-out infinite;
+}
+@keyframes brackets{50%{opacity:.35}}
+
+.status{
+ position:absolute;top:22px;right:22px;display:flex;align-items:center;gap:7px;
+ padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:600;color:#7dffb0;
+ background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.3);
+}
+.status i{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 1.6s infinite}
+
+.logo{animation:charge 2.8s ease-out infinite}
+@keyframes charge{
+ 0%{box-shadow:0 12px 30px -8px rgba(0,229,255,.7),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 rgba(0,229,255,.55)}
+ 100%{box-shadow:0 12px 30px -8px rgba(0,229,255,.7),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 18px rgba(0,229,255,0)}
+}
+h1{text-shadow:0 0 30px rgba(0,229,255,.35)}
+
+.control::after{
+ content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,transparent,#00e5ff,transparent);
+ box-shadow:0 0 10px #00e5ff;transform:scaleX(0);transition:transform .45s;pointer-events:none;
+}
+.control:focus-within::after{transform:scaleX(1)}
+input:focus{border-color:#00cfe8;box-shadow:0 0 0 4px rgba(0,229,255,.14),0 8px 24px -12px rgba(0,229,255,.6)}
+
+button.submit{
+ background:linear-gradient(110deg,#2f7bff,#10c8ec,#2f7bff);background-size:220% 100%;
+ animation:flowbg 5s linear infinite;
+ box-shadow:0 14px 34px -10px rgba(0,229,255,.7),inset 0 1px 0 rgba(255,255,255,.3);
+}
+@keyframes flowbg{to{background-position:-220% 0}}
+button.submit:hover:not(:disabled){box-shadow:0 0 0 1px rgba(0,229,255,.6),0 18px 40px -8px rgba(0,229,255,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+
+@media (max-width:420px){.status{top:16px;right:16px}}
+@media (prefers-reduced-motion:reduce){.circuit .f{stroke-dashoffset:0;opacity:.3}}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+ <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+ <svg class="circuit" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+   <g id="tr">
+    <path d="M-20 180H120L170 230H380L430 180H820"/>
+    <path d="M-20 420H90L140 370H300V300H520L570 350H820"/>
+    <path d="M-20 700H200L250 750H420V860H640L690 810H820"/>
+    <path d="M-20 980H160V1060H360L410 1010H600V1120H820"/>
+    <path d="M700 -20V240L650 290V520L700 570V1220"/>
+    <path d="M100 1220V900L150 850V600"/>
+   </g>
+  </defs>
+  <use href="#tr" class="s"/>
+  <use href="#tr" class="f"/>
+  <use href="#tr" class="f f2"/>
+  <circle cx="120" cy="180" r="4"/><circle cx="380" cy="230" r="4" style="animation-delay:.8s"/>
+  <circle cx="300" cy="300" r="4" style="animation-delay:1.6s"/><circle cx="570" cy="350" r="4"/>
+  <circle cx="420" cy="860" r="4" style="animation-delay:1.1s"/><circle cx="640" cy="860" r="4" style="animation-delay:2s"/>
+  <circle cx="360" cy="1060" r="4" style="animation-delay:.5s"/><circle cx="650" cy="290" r="4" style="animation-delay:1.4s"/>
+ </svg>
+</div>
+
+<main class="shell">
+
+ <!-- Brand panel (desktop only) -->
+ <section class="brand" aria-hidden="true">
+  <div class="mark">
+   <div class="logo">D</div>
+   <div><b>Godagari DMS HUB</b><span>Business Management System</span></div>
+  </div>
+
+  <h2>Your whole business, in one clear view.</h2>
+  <p>Sales, stock, staff and reports stay connected, so managers and the IT team always work from the same numbers.</p>
+
+  <div class="chart">
+   <div class="chart-top"><span>Business overview</span><span class="live"><i></i>Live</span></div>
+   <svg viewBox="0 0 420 170" preserveAspectRatio="none">
+    <defs>
+     <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#38d6e8"/></linearGradient>
+     <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g>
+     <rect class="bar" x="12"  y="110" width="26" height="50" rx="6" style="animation-delay:.2s"/>
+     <rect class="bar" x="62"  y="90"  width="26" height="70" rx="6" style="animation-delay:.3s"/>
+     <rect class="bar" x="112" y="100" width="26" height="60" rx="6" style="animation-delay:.4s"/>
+     <rect class="bar" x="162" y="70"  width="26" height="90" rx="6" style="animation-delay:.5s"/>
+     <rect class="bar" x="212" y="80"  width="26" height="80" rx="6" style="animation-delay:.6s"/>
+     <rect class="bar" x="262" y="50"  width="26" height="110" rx="6" style="animation-delay:.7s"/>
+     <rect class="bar" x="312" y="60"  width="26" height="100" rx="6" style="animation-delay:.8s"/>
+     <rect class="bar" x="362" y="30"  width="26" height="130" rx="6" style="animation-delay:.9s"/>
+    </g>
+    <path class="area" d="M0 120 C40 110 60 90 105 98 S170 60 210 68 S280 40 320 46 S380 18 420 14 L420 170 L0 170Z"/>
+    <path id="trend" class="line" d="M0 120 C40 110 60 90 105 98 S170 60 210 68 S280 40 320 46 S380 18 420 14"/>
+    <circle r="5.5" fill="#fff" stroke="#38d6e8" stroke-width="3">
+     <animateMotion dur="2.6s" begin=".5s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 .1 .2 1"><mpath href="#trend"/></animateMotion>
+    </circle>
+   </svg>
+  </div>
+
+  <div class="points">
+   <div class="pt">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+    Daily sales and stock at a glance
+   </div>
+   <div class="pt">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    Role-based access for managers and IT
+   </div>
+  </div>
+ </section>
+
+ <!-- Login -->
+ <section class="login-wrap">
+  <div class="login" id="card">
+   <div class="status"><i></i>System online</div>
+   <div class="logo">D</div>
+   <h1>Welcome to Godagari DMS HUB</h1>
+   <div class="subtitle">Sign in to manage your business</div>
+
+   <form id="loginForm" novalidate>
+    <div class="field">
+     <label for="email">Email address</label>
+     <div class="control">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+     </div>
+    </div>
+
+    <div class="field">
+     <label for="password">Password</label>
+     <div class="control">
+      <svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>
+      <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <button type="button" class="eye" id="eye" aria-label="Show password">
+       <svg class="shown" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+       <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6A17 17 0 002 12s3.6 7 10 7a9.8 9.8 0 004.2-.9"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>
+      </button>
+     </div>
+     <div class="caps" id="caps">Caps Lock is on</div>
+    </div>
+
+    <button id="loginBtn" class="submit" type="submit">
+     <span class="spinner"></span><span id="btnText">Sign in</span>
+    </button>
+    <div id="message" role="alert" aria-live="polite"></div>
+   </form>
+
+   <div class="secure">
+    <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+    Authorized staff only
+   </div>
+   <div class="footer">© 2026 Godagari DMS HUB · Rajshahi</div>
+  </div>
+ </section>
+
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged }
+ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore, doc, getDoc }
+ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+async function checkUser(user){
+ const snap = await getDoc(doc(db,"users",user.uid));
+ if(!snap.exists()) throw new Error("User profile not found.");
+
+ const data = snap.data();
+ if(data.active !== true) throw new Error("Your account is inactive.");
+ if(!["manager","it"].includes(String(data.role || "").toLowerCase())){
+  throw new Error("You are not authorized.");
+ }
+ return data;
+}
+
+onAuthStateChanged(auth, async user=>{
+ if(!user) return;
+ try{
+  await checkUser(user);
+  location.replace("dashboard.html");
+ }catch(error){
+  await auth.signOut();
+ }
+});
+
+/* ---------- UI helpers ---------- */
+const card = document.getElementById("card");
+const btn = document.getElementById("loginBtn");
+const btnText = document.getElementById("btnText");
+const message = document.getElementById("message");
+const pass = document.getElementById("password");
+const eye = document.getElementById("eye");
+const caps = document.getElementById("caps");
+
+eye.addEventListener("click",()=>{
+ const show = pass.type === "password";
+ pass.type = show ? "text" : "password";
+ eye.classList.toggle("on", show);
+ eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
+});
+
+["keydown","keyup"].forEach(ev=>{
+ pass.addEventListener(ev,e=>{
+  if(e.getModifierState) caps.classList.toggle("show", e.getModifierState("CapsLock"));
+ });
+});
+pass.addEventListener("blur",()=>caps.classList.remove("show"));
+
+function friendlyError(error){
+ const code = error && error.code;
+ if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-email"].includes(code))
+  return "Email or password is incorrect.";
+ if(code === "auth/too-many-requests")
+  return "Too many attempts. Please wait a few minutes and try again.";
+ if(code === "auth/network-request-failed")
+  return "Network error. Check your internet connection.";
+ return error.message || "Login failed. Please try again.";
+}
+
+function fail(text){
+ message.textContent = text;
+ card.classList.remove("shake");
+ void card.offsetWidth;           // restart animation
+ card.classList.add("shake");
+}
+
+/* ---------- Login ---------- */
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const emailVal = document.getElementById("email").value.trim();
+ const passVal = pass.value;
+ if(!emailVal || !passVal){ fail("Enter your email and password."); return; }
+
+ btn.disabled = true;
+ btn.classList.add("loading");
+ btnText.textContent = "Signing in...";
+ message.textContent = "";
+ let ok = false;
+
+ try{
+  const result = await signInWithEmailAndPassword(auth,emailVal,passVal);
+  await checkUser(result.user);
+  ok = true;
+  btn.classList.remove("loading");
+  btn.classList.add("success");
+  btnText.textContent = "Welcome back";
+  setTimeout(()=>location.replace("dashboard.html"),450);
+ }catch(error){
+  fail(friendlyError(error));
+  if(auth.currentUser) await auth.signOut();
+ }finally{
+  if(!ok){
+   btn.disabled = false;
+   btn.classList.remove("loading");
+   btnText.textContent = "Sign in";
+  }
+ }
+});
+</script>
+</body>
+</html>

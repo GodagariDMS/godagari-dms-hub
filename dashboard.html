@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBMS | Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091222;color:#edf3ff;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;background:#101c31;border-right:1px solid #263650;
+ padding:22px 15px;flex-shrink:0
+}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 28px}
+.logo{
+ width:43px;height:43px;border-radius:13px;
+ display:grid;place-items:center;background:#2878ef;
+ font-size:22px;font-weight:bold
+}
+.brand b{font-size:19px}
+.brand small{display:block;color:#91a4c3;font-size:11px;margin-top:4px}
+.menu-title{font-size:10px;color:#7286a6;padding:12px}
+nav a{
+ display:block;text-decoration:none;color:#aebdd4;
+ padding:13px 12px;border-radius:9px;font-size:13px;margin:4px 0
+}
+nav a:hover,nav a.active{background:#1d3d6a;color:white}
+.side-foot{margin-top:35px;padding:14px;color:#8598b6;font-size:11px}
+.main{flex:1;min-width:0;padding:25px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.topbar h2{margin:5px 0;font-size:25px}
+.eyebrow{font-size:10px;color:#7e9bc5;letter-spacing:2px}
+.user{display:flex;align-items:center;gap:12px;font-size:13px}
+button{
+ border:1px solid #344b6d;background:#172944;color:#fff;
+ border-radius:8px;padding:10px 14px;cursor:pointer
+}
+.welcome{
+ padding:25px;border-radius:16px;
+ background:linear-gradient(120deg,#183b6b,#14233e);
+ border:1px solid #2d4e7d;margin-bottom:22px
+}
+.welcome h2{margin:0 0 8px}
+.welcome p{color:#b4c7e3;font-size:13px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{
+ padding:20px;border-radius:13px;background:#111e33;
+ border:1px solid #263650;min-height:110px
+}
+.card span{font-size:12px;color:#9cacc5}
+.card strong{display:block;font-size:22px;margin-top:15px}
+.section-title{margin:30px 0 15px;font-size:17px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.action{
+ display:block;text-decoration:none;color:white;
+ background:#111e33;border:1px solid #263650;
+ padding:19px;border-radius:13px;transition:.2s
+}
+.action:hover{transform:translateY(-3px);border-color:#438bff;background:#172b49}
+.action .symbol{font-size:22px;margin-bottom:12px}
+.action b{display:block;font-size:13px}
+.action small{display:block;color:#91a4c3;font-size:11px;margin-top:7px}
+.hidden{display:none!important}
+footer{color:#7185a4;font-size:11px;margin-top:35px}
+@media(max-width:760px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:12px}
+ .brand{padding-bottom:12px}
+ nav{display:flex;overflow-x:auto;gap:5px}
+ nav a{white-space:nowrap;padding:11px;font-size:12px}
+ .side-foot{display:none}
+ .main{padding:17px}
+ .cards{grid-template-columns:1fr}
+ .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .topbar{align-items:flex-start}
+ .user{flex-direction:column;align-items:flex-end}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand">
+  <div class="logo">G</div>
+  <div><b>GBMS</b><small>Business Management</small></div>
+ </div>
+
+ <nav>
+  <a class="active" href="dashboard.html">▦ Dashboard</a>
+   <a href="modules/sim-matching.html">⇄ SIM Serial Matching</a>
+  <a href="user-management.html" class="manager-only">♙ User Management</a>
+  <a href="sim-matching.html" class="manager-only">⇄ SIM Serial Matching</a>
+  <a href="accounts.html" class="manager-only">▣ Accounts Management</a>
+  <a href="distribution.html">◈ Distribution Business</a>
+  <a href="it-management.html">▤ IT Management</a>
+  <a href="reports.html" class="manager-only">▥ Reports</a>
+  <a href="cash-bank.html">▣ Cash & Bank</a>
+  <a href="reconciliation.html" class="manager-only">✓ Reconciliation</a>
+ </nav>
+
+ <div class="side-foot">Robi · Airtel<br>Godagari, Rajshahi</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div>
+   <div class="eyebrow">BUSINESS OVERVIEW</div>
+   <h2>Dashboard</h2>
+  </div>
+  <div class="user">
+   <span id="userLabel">Loading...</span>
+   <button id="logoutBtn">Sign Out</button>
+  </div>
+ </header>
+
+ <section class="welcome">
+  <h2>Welcome to GBMS</h2>
+  <p>Godagari Business Management System · Your business at a glance.</p>
+ </section>
+
+ <section class="cards">
+  <div class="card"><span>Robi Business</span><strong>৳ 0.00</strong></div>
+  <div class="card"><span>Airtel Business</span><strong>৳ 0.00</strong></div>
+  <div class="card"><span>Combined Business</span><strong>৳ 0.00</strong></div>
+ </section>
+
+ <h3 class="section-title">Quick Access</h3>
+
+ <section class="actions">
+  <a class="action manager-only" href="user-management.html">
+   <div class="symbol">♙</div><b>User Management</b>
+   <small>Manage DSR master information</small>
+  </a>
+  <a class="action manager-only" href="sim-matching.html">
+   <div class="symbol">⇄</div><b>SIM Serial Matching</b>
+   <small>Match activation, delivery and inventory</small>
+  </a>
+  <a class="action" href="distribution.html">
+   <div class="symbol">◈</div><b>Distribution Business</b>
+   <small>Distribution operations</small>
+  </a>
+  <a class="action" href="it-management.html">
+   <div class="symbol">▤</div><b>IT Management</b>
+   <small>Daily IT operations</small>
+  </a>
+  <a class="action" href="cash-bank.html">
+   <div class="symbol">▣</div><b>Cash & Bank</b>
+   <small>Cash and bank overview</small>
+  </a>
+  <a class="action manager-only" href="reports.html">
+   <div class="symbol">▥</div><b>Reports</b>
+   <small>Business reports</small>
+  </a>
+ </section>
+
+ <footer>© 2026 GBMS · Godagari Business Management System</footer>
+</main>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("index.html");
+  return;
+ }
+ try{
+  const snap=await getDoc(doc(db,"users",user.uid));
+  if(!snap.exists()) throw new Error("Profile missing");
+
+  const data=snap.data();
+  const role=String(data.role||"").toLowerCase();
+
+  if(data.active!==true || !["manager","it"].includes(role)){
+   throw new Error("Unauthorized");
+  }
+
+  document.getElementById("userLabel").textContent=data.name||role.toUpperCase();
+
+  if(role!=="manager"){
+   document.querySelectorAll(".manager-only").forEach(el=>el.classList.add("hidden"));
+  }
+ }catch(error){
+  await signOut(auth);
+  location.replace("index.html");
+ }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+ location.replace("index.html");
+});
+</script>
+</body>
+</html>
